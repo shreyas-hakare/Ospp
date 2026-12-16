@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banker's Algorithm Simulator — OS Deadlock Avoidance</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="logo-icon">OS</div>
+        <div>
+          <h1>Banker's Algorithm Simulator</h1>
+          <p class="subtitle">Deadlock Avoidance &amp; Safe-State Resource Allocation Visualizer</p>
+        </div>
+      </div>
+      <div class="preset-controls">
+        <button id="btnPresetSafe" class="btn btn-secondary" title="Load classic textbook Safe State example">Load Safe Preset</button>
+        <button id="btnPresetUnsafe" class="btn btn-secondary" title="Load an Unsafe State example">Load Unsafe Preset</button>
+        <button id="btnRandom" class="btn btn-secondary" title="Generate random resource matrices">Randomize</button>
+        <button id="btnReset" class="btn btn-ghost">Reset</button>
+      </div>
+      
+    </header>
+
+    <main class="main-grid">
+      <!-- Left Column: Configuration & Resource Request -->
+      <section class="panel config-panel">
+        <div class="panel-header">
+          <h2>1. System Dimensions</h2>
+        </div>
+        <div class="dimension-inputs">
+          <div class="input-group">
+            <label for="numProcesses">Processes (P0 – Pn)</label>
+            <input type="number" id="numProcesses" min="2" max="10" value="5" />
+          </div>
+          <div class="input-group">
+            <label for="numResources">Resource Types (A, B, ...)</label>
+            <input type="number" id="numResources" min="1" max="6" value="3" />
+          </div>
+          <button id="btnApplyDimensions" class="btn btn-primary">Update Grid</button>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="panel-header">
+          <h2>2. Available Resources Vector</h2>
+          <span class="badge">Work Vector</span>
+        </div>
+        <div id="availableContainer" class="vector-container"></div>
+
+        <hr class="divider" />
+
+        <div class="panel-header">
+          <h2>3. Simulate Resource Request</h2>
+          <span class="badge badge-accent">Interactive</span>
+        </div>
+        <p class="hint">Test whether granting an immediate request leaves the system in a safe state.</p>
+        <div class="request-box">
+          <div class="input-group">
+            <label for="requestProcess">Requesting Process</label>
+            <select id="requestProcess"></select>
+          </div>
+          <div id="requestVectorContainer" class="vector-container"></div>
+          <button id="btnSubmitRequest" class="btn btn-accent full-width">Test &amp; Grant Request</button>
+        </div>
+        <div id="requestFeedback" class="feedback-box hidden"></div>
+      </section>
+
+      <!-- Center Column: Matrices -->
+      <section class="panel matrices-panel">
+        <div class="panel-header">
+          <h2>4. Resource Allocation Matrices</h2>
+          <div class="legend">
+            <span class="legend-item"><span class="dot dot-alloc"></span>Allocation</span>
+            <span class="legend-item"><span class="dot dot-max"></span>Max Demand</span>
+            <span class="legend-item"><span class="dot dot-need"></span>Need (Max - Alloc)</span>
+          </div>
+        </div>
+
+        <div class="tables-wrapper">
+          <div class="matrix-card">
+            <h3>Allocation Matrix</h3>
+            <div id="allocationTable" class="table-scroll"></div>
+          </div>
+
+          <div class="matrix-card">
+            <h3>Max Matrix</h3>
+            <div id="maxTable" class="table-scroll"></div>
+          </div>
+
+          <div class="matrix-card">
+            <h3>Need Matrix <small>(Auto-calculated)</small></h3>
+            <div id="needTable" class="table-scroll"></div>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button id="btnRunSafety" class="btn btn-primary btn-lg">▶ Run Safety Algorithm</button>
+          <button id="btnStepSafety" class="btn btn-secondary btn-lg">⏭ Step-by-Step</button>
+        </div>
+      </section>
+
+      <!-- Right Column: Execution Trace & Safe Sequence -->
+      <section class="panel trace-panel">
+        <div class="panel-header">
+          <h2>5. Safety Execution &amp; Trace</h2>
+          <span id="systemStatusBadge" class="status-pill status-idle">Ready</span>
+        </div>
+
+        <div id="safeSequenceBox" class="sequence-banner hidden">
+          <div class="seq-title">Safe Execution Sequence</div>
+          <div id="safeSequenceList" class="seq-chain"></div>
+        </div>
+
+        <div class="trace-header">
+          <span>Step-by-Step Execution Log</span>
+          <button id="btnClearLog" class="btn-link">Clear</button>
+        </div>
+        <div id="executionLog" class="log-console">
+          <div class="log-entry log-info">Configure matrices or load a preset, then click <strong>Run Safety Algorithm</strong>.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
